@@ -14,40 +14,13 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "text": {
-          "type": "text",
-          "settings": {
-            "title": "Need help?",
-            "content": "<p>Contact us via the form on our Contact page, by email at contact@core-armour.com</p><p><br/><strong>Opening hours (UK Time):</strong><br/><br/>Mon–Fri: 9 am–12 pm & 2 pm–6 pm <br/><br/>Sat & Sun: 10 am–12 pm</p>",
-            "enable_follow_on_shop": true
-          }
-        },
-        "links": {
-          "type": "links",
-          "disabled": true,
-          "settings": {
-            "menu": "footer",
-            "show_menu_title": true,
-            "menu_title": ""
-          }
-        }
+        "text": {"type": "text", "settings": {"title": "Potřebujete pomoc?", "content": "<p>Kontaktujte nás přes formulář na stránce Kontakt nebo e-mailem na contact@corearmour-shop.com</p><p><br/><strong>Otevírací doba (SEČ):</strong><br/><br/>Po–Pá: 9–12 a 14–18&nbsp;<br/><br/>So–Ne: 10–12</p>", "enable_follow_on_shop": false}},
+        "links": {"type": "links", "settings": {"menu": "footer", "show_menu_title": true, "menu_title": "&nbsp;<strong>Rychlé odkazy</strong>"}}
       },
-      "block_order": [
-        "text",
-        "links"
-      ],
-      "settings": {
-        "show_social_media": true,
-        "show_payment_icons": true,
-        "show_policy_links": false,
-        "show_country_selector": true,
-        "show_country_flag": true,
-        "show_country_name": true,
-        "show_locale_selector": true
-      }
+      "block_order": ["text", "links"],
+      "custom_css": ["h2 {font-size: 32px;}"],
+      "settings": {"ca_footer_logo": "shopify://shop_images/corearmour-footer-logo.png", "ca_footer_logo_width": 320, "show_social_media": false, "show_payment_icons": true, "show_policy_links": false, "show_country_selector": true, "show_country_flag": true, "show_country_name": true, "show_locale_selector": true}
     }
   },
-  "order": [
-    "footer"
-  ]
+  "order": ["footer"]
 }

@@ -37,6 +37,16 @@
       --product-gallery-media-list-gap: var(--grid-gutter);
     }
   }
+
+  #shopify-section-{{ section.id }} .ca-product-payment-icons { margin-top: 12px; }
+  #shopify-section-{{ section.id }} .ca-product-payment-icons ul { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0; }
+  #shopify-section-{{ section.id }} .ca-product-payment-icons svg { display:block; width:38px; height:24px; }
+
+  #shopify-section-{{ section.id }} .product-info__block-item[data-block-id="ca_short_quotes"] .prose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+  #shopify-section-{{ section.id }} .product-info__block-item[data-block-id="ca_short_quotes"] .prose p{box-sizing:border-box;height:100%;margin:0;padding:14px 10px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;line-height:1.45}
+  #shopify-section-{{ section.id }} .product-info__block-item[data-block-id="ca_short_quotes"] .prose strong{display:block;margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  #shopify-section-{{ section.id }} .product-info__block-item[data-block-id="ca_short_quotes"] .prose em{font-style:normal}
+  @media screen and (max-width:699px){#shopify-section-{{ section.id }} .product-info__block-item[data-block-id="ca_short_quotes"] .prose{grid-template-columns:1fr;gap:10px}}
 </style>
 
 <div {% render 'section-properties', tight: true %}>
@@ -139,6 +149,16 @@
                     {%- capture button_content -%}{{ 'product.general.add_to_cart_button' | t }}{%- endcapture -%}
                     {%- render 'button', content: button_content, type: 'submit', size: 'xl', background: block.settings.atc_button_background, text_color: block.settings.atc_button_text_color -%}
                   </buy-buttons>
+                  {%- if shop.enabled_payment_types != blank -%}
+                    <div class="ca-product-payment-icons" aria-label="Dostupné platební metody">
+                      <span class="visually-hidden">Bezpečná platba přes</span>
+                      <ul>
+                        {%- for type in shop.enabled_payment_types -%}
+                          <li>{{ type | payment_type_svg_tag: class: 'ca-payment-icon' }}</li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endif -%}
                 </div>
             {%- endcase -%}
           {%- endfor -%}

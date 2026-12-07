@@ -14,8 +14,21 @@
 </style>
 {%- endif -%}
 
+<div class="ca-footer-wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="#bdbdbd" d="M0 43 C210 6 430 0 720 15 C1010 30 1205 61 1440 51 L1440 80 L0 80 Z"></path>
+    <path fill="#000000" d="M0 58 C210 21 430 15 720 30 C1010 45 1205 76 1440 66 L1440 80 L0 80 Z"></path>
+  </svg>
+</div>
 <div class="footer">
   <div class="container">
+    {%- if section.settings.ca_footer_logo != blank -%}
+      <div class="ca-footer-logo" style="--ca-footer-logo-width: {{ section.settings.ca_footer_logo_width }}px">
+        <a href="{{ routes.root_url }}">
+          {{ section.settings.ca_footer_logo | image_url: width: 700 | image_tag: class: 'ca-footer-logo__image', loading: 'lazy', alt: 'Core Armour™' }}
+        </a>
+      </div>
+    {%- endif -%}
     <div class="footer__wrapper">
       {%- comment -%}
       ------------------------------------------------------------------------------------------------------------------
@@ -164,16 +177,17 @@
         {%- endcomment -%}
 
         <div class="footer__aside-bottom">
-          {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
-            <ul class="footer__payment-icons h-stack wrap gap-2">
-              {%- for type in shop.enabled_payment_types -%}
+          {%- if section.settings.show_payment_icons -%}
+            {%- assign ca_footer_payment_types = 'american_express,apple_pay,diners_club,discover,google_pay,master,paypal,shopify_pay,visa' | split: ',' -%}
+            <ul class="footer__payment-icons h-stack wrap gap-2 ca-footer-payment-icons">
+              {%- for type in ca_footer_payment_types -%}
                 <li class="contents">{{ type | payment_type_svg_tag }}</li>
               {%- endfor -%}
             </ul>
           {%- endif -%}
 
           <div class="footer__copyright v-stack gap-1">
-            <p class="text-sm text-subdued">© {{ 'now' | date: '%Y' }}, {{ shop.name }}. {{ powered_by_link }}</p>
+            <p class="text-sm text-subdued">© {{ 'now' | date: '%Y' }}, Core Armour™.</p>
 
             {%- if section.settings.show_policy_links and shop.policies.size > 0 -%}
               <ul class="footer__policy-links unstyled-list">
@@ -189,6 +203,22 @@
   </div>
 </div>
 
+{% stylesheet %}
+.shopify-section--footer{background:#000!important;color:#fff}
+.shopify-section--footer .footer{background:#000;color:#fff}
+.ca-footer-wave{height:70px;line-height:0;background:#fff;overflow:hidden}
+.ca-footer-wave svg{display:block;width:100%;height:100%;overflow:hidden}
+.ca-footer-wave path:first-child{transform-box:fill-box;transform-origin:center bottom;animation:ca-footer-wave-back 7s ease-in-out infinite alternate}
+.ca-footer-wave path:last-child{transform-box:fill-box;transform-origin:center bottom;animation:ca-footer-wave-front 5s ease-in-out infinite alternate}
+@keyframes ca-footer-wave-back{from{transform:scaleY(1)}to{transform:scaleY(.94)}}
+@keyframes ca-footer-wave-front{from{transform:scaleY(1)}to{transform:scaleY(1.08)}}
+@media(prefers-reduced-motion:reduce){.ca-footer-wave path{animation:none}}
+.ca-footer-logo{display:flex;justify-content:center;align-items:center;margin:0 auto 54px;padding-top:18px}
+.ca-footer-logo a{display:block;width:min(var(--ca-footer-logo-width),70vw)}
+.ca-footer-logo__image{display:block;width:100%;height:auto;max-height:100px;object-fit:contain;filter:none}
+@media(max-width:699px){.ca-footer-wave{height:46px}.ca-footer-logo{margin-bottom:34px;padding-top:12px}.ca-footer-logo a{width:min(var(--ca-footer-logo-width),74vw)}}
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Footer",
@@ -196,6 +226,21 @@
   "tag": "footer",
   "max_blocks": 5,
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "ca_footer_logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "range",
+      "id": "ca_footer_logo_width",
+      "min": 120,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Footer logo width",
+      "default": 320
+    },
     {
       "type": "checkbox",
       "id": "show_social_media",

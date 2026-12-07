@@ -73,7 +73,7 @@ only way to do it on Shopify right now.
       MEDIA LIST
       --------------------------------------------------------------------------------------------------------------------
       {%- endcomment -%}
-      <media-carousel desktop-mode="{{ section.settings.desktop_media_layout }}" adaptive-height initial-index="{{ default_media.position | minus: 1 }}" {% if section.settings.enable_video_autoplay %}autoplay{% endif %} id="{{ product_gallery_id }}" class="product-gallery__media-list {% if section.settings.mobile_media_size == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed">
+      <media-carousel desktop-mode="{{ section.settings.desktop_media_layout }}" adaptive-height initial-index="0" {% if section.settings.enable_video_autoplay %}autoplay{% endif %} id="{{ product_gallery_id }}" class="product-gallery__media-list {% if section.settings.mobile_media_size == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed">
         {%- assign media_attached_to_variant = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
 
         {%- for media in product.media -%}
@@ -101,7 +101,20 @@ only way to do it on Shopify right now.
               {%- assign preload = false -%}
             {%- endif -%}
 
-            {%- render 'media', media: media, sizes: sizes, preload: preload, autoplay: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping, group: 'product' -%}
+            {%- if product.id == 10977752744264 and media.media_type == 'image' and media.preview_image.aspect_ratio > 1.3 -%}
+              {%- assign ca_crop_width = media.preview_image.height | minus: 4 -%}
+              {%- assign ca_crop_left = media.preview_image.width | minus: ca_crop_width | divided_by: 2 -%}
+              {%- if preload -%}
+                {%- assign ca_loading = 'eager' -%}
+                {%- assign ca_fetchpriority = 'high' -%}
+              {%- else -%}
+                {%- assign ca_loading = 'lazy' -%}
+                {%- assign ca_fetchpriority = 'auto' -%}
+              {%- endif -%}
+              {{- media | image_url: crop: 'region', crop_left: ca_crop_left, crop_top: 0, crop_width: ca_crop_width, crop_height: media.preview_image.height, width: ca_crop_width | image_tag: loading: ca_loading, fetchpriority: ca_fetchpriority, sizes: sizes, widths: '200,300,400,500,600,700,800,1000', width: ca_crop_width, height: media.preview_image.height, class: 'rounded' -}}
+            {%- else -%}
+              {%- render 'media', media: media, sizes: sizes, preload: preload, autoplay: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping, group: 'product' -%}
+            {%- endif -%}
 
             {%- if section.settings.enable_image_zoom and section.settings.desktop_media_layout contains 'grid' and media.media_type == 'image' -%}
               <div class="product-gallery__zoom hidden md:block">
@@ -165,7 +178,13 @@ only way to do it on Shopify right now.
         <page-dots align-selected class="product-gallery__thumbnail-list scroll-area bleed md:unbleed" aria-controls="{{ product_gallery_id }}">
           {%- for media in product.media -%}
             <button type="button" class="product-gallery__thumbnail" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}" aria-label="{{ 'general.accessibility.go_to_item' | t: index: forloop.index | escape }}">
-              {{- media | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 56px, 64px', widths: '56,64,112,128,168,192', class: 'object-contain rounded-sm' -}}
+              {%- if product.id == 10977752744264 and media.media_type == 'image' and media.preview_image.aspect_ratio > 1.3 -%}
+                {%- assign ca_crop_width = media.preview_image.height | minus: 4 -%}
+                {%- assign ca_crop_left = media.preview_image.width | minus: ca_crop_width | divided_by: 2 -%}
+                {{- media | image_url: crop: 'region', crop_left: ca_crop_left, crop_top: 0, crop_width: ca_crop_width, crop_height: media.preview_image.height, width: 192 | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 56px, 64px', widths: '56,64,112,128,168,192', width: ca_crop_width, height: media.preview_image.height, class: 'object-contain rounded-sm' -}}
+              {%- else -%}
+                {{- media | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 56px, 64px', widths: '56,64,112,128,168,192', class: 'object-contain rounded-sm' -}}
+              {%- endif -%}
 
               {%- unless media.media_type == 'image' -%}
                 <div class="product-gallery__media-badge">
@@ -183,3 +202,46 @@ only way to do it on Shopify right now.
     {%- endif -%}
   {%- endif -%}
 </product-gallery>
+<script>
+(function () {
+  const galleryId = '{{ product_gallery_id }}';
+
+  function showFirstProductImage() {
+    const gallery = document.getElementById(galleryId);
+    if (!gallery) return;
+    if (gallery.dataset.initialHeroForced === 'true') return;
+    gallery.dataset.initialHeroForced = 'true';
+
+    const firstMedia = gallery.querySelector('.product-gallery__media:not([hidden])');
+    const thumbnails = document.querySelector(`page-dots[aria-controls="${galleryId}"].product-gallery__thumbnail-list`);
+    if (!firstMedia) return;
+
+    if (thumbnails) {
+      const firstThumbnail = thumbnails.querySelector('.product-gallery__thumbnail:not([hidden])');
+      if (firstThumbnail) {
+        firstThumbnail.click();
+        return;
+      }
+    }
+
+    const controls = document.querySelectorAll(`page-dots[aria-controls="${galleryId}"]`);
+    for (const control of controls) {
+      const firstButton = control.querySelector('button:not([hidden])');
+      if (firstButton) {
+        firstButton.click();
+        return;
+      }
+    }
+
+    firstMedia.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'start' });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(showFirstProductImage, 50);
+    });
+  } else {
+    setTimeout(showFirstProductImage, 50);
+  }
+})();
+</script>

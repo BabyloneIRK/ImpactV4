@@ -7,6 +7,9 @@
     --section-stack-intro: {% if text_position == 'center' %}66.6667%{% elsif section.settings.contact_form_size == 'small' %}50%{% else %}41.6667%{% endif %};
     --section-stack-main: {% if section.settings.contact_form_size == 'small' %}50%{% else %}58.3334%{% endif %};
   }
+  #shopify-section-{{ section.id }} .contact-form :is(.input, .textarea):not(:focus)::placeholder {
+    opacity: 0;
+  }
 </style>
 
 <div {% render 'section-properties' %}>
@@ -52,11 +55,13 @@
             {%- endif -%}
 
             <div class="input-row">
+              {%- assign hint = 'contact.form.name_hint' | t -%}
               {%- capture label -%}{{ 'contact.form.name' | t }}{%- endcapture -%}
-              {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
+              {%- render 'input', type: 'text', name: 'contact[name]', label: label, field_hint: hint, value: customer.name, required: true, autocomplete: 'name' -%}
 
+              {%- assign hint = 'contact.form.email_hint' | t -%}
               {%- capture label -%}{{ 'contact.form.email' | t }}{%- endcapture -%}
-              {%- render 'input', type: 'email', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
+              {%- render 'input', type: 'email', name: 'contact[email]', label: label, field_hint: hint, value: customer.email, required: true, autocomplete: 'email' -%}
             </div>
 
             {%- for block in section.blocks -%}
@@ -88,8 +93,9 @@
               {%- endif -%}
             {%- endfor -%}
 
+            {%- assign hint = 'contact.form.message_hint' | t -%}
             {%- capture label -%}{{ 'contact.form.message' | t }}{%- endcapture -%}
-            {%- render 'input', name: 'contact[body]', label: label, multiline: 4, required: true -%}
+            {%- render 'input', name: 'contact[body]', label: label, field_hint: hint, multiline: 4, required: true -%}
           </div>
 
           <div class="{% if text_position == 'center' %}justify-self-center{% else%}justify-self-start{% endif %}">
