@@ -142,7 +142,7 @@
         "item_enVFmJ": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/ca-experiences-1.png",
+            "image": "shopify://shop_images/ca-experiences-1.jpg",
             "column_size": "3",
             "title": "Jeroen V. — 45 let",
             "heading_tag": "h4",
@@ -155,7 +155,7 @@
         "item_j6x6Fm": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/ca-experiences-2.png",
+            "image": "shopify://shop_images/ca-experiences-2.jpg",
             "column_size": "3",
             "title": "Thijs B. — 33 let",
             "heading_tag": "h4",
@@ -168,7 +168,7 @@
         "item_arkY9q": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/ca-experiences-3.png",
+            "image": "shopify://shop_images/ca-experiences-3.jpg",
             "column_size": "3",
             "title": "Sander K. — 31 let",
             "heading_tag": "h4",
@@ -194,7 +194,7 @@
         "item_nhwNeA": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/ca-experiences-5.png",
+            "image": "shopify://shop_images/ca-experiences-5.jpg",
             "column_size": "3",
             "title": "Ruben D. — 39 let",
             "heading_tag": "h4",
@@ -207,7 +207,7 @@
         "item_WQXXaX": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/ca-experiences-6.png",
+            "image": "shopify://shop_images/ca-experiences-6.jpg",
             "column_size": "3",
             "title": "Daan W. — 36 let",
             "heading_tag": "h4",
