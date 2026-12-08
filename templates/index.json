@@ -16,7 +16,7 @@
         "allow_transparent_header": false,
         "enable_parallax": false,
         "image_size": "auto",
-        "image": "shopify://shop_images/ca-hero-nl-google-rating.png",
+        "image": "shopify://shop_images/ca-hero-cz-google-rating.png",
         "mobile_text_position": "place-self-center text-center",
         "desktop_text_position": "sm:place-self-center sm:text-center",
         "text_color": "#ffffff",
@@ -89,7 +89,7 @@
         "allow_transparent_header": false,
         "enable_parallax": false,
         "image_size": "auto",
-        "image": "shopify://shop_images/corearmour-product-secret-weapon-nl.png",
+        "image": "shopify://shop_images/corearmour-tajna-zbran-cz.png",
         "mobile_text_position": "place-self-center text-center",
         "desktop_text_position": "sm:place-self-center sm:text-center",
         "text_color": "#1a1a1a",
@@ -462,7 +462,7 @@
         "image_PtNpEW": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/corearmour-laatste-kans-kerst-nl.png",
+            "image": "shopify://shop_images/corearmour-posledni-sance-vanoce-cz.png",
             "alignment": "center",
             "max_width": 500
           }
